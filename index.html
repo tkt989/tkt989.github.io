@@ -152,6 +152,8 @@
           link.href = service.url;
           link.setAttribute("aria-label", service.name);
           link.title = service.name;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
           link.style.setProperty("--delay", `${index * 90}ms`);
 
           const icon = document.createElement("i");
