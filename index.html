@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9fc">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f8f9fc;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        padding: 32px 24px;
+      }
+
+      .content {
+        display: flex;
+        visibility: hidden;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        width: 100%;
+      }
+
+      .content.is-ready {
+        visibility: visible;
+      }
+
+      h1 {
+        margin: 0;
+        color: #505b72;
+        font-size: clamp(26px, 5vw, 36px);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .content.is-ready h1,
+      .content.is-ready .link {
+        animation: fade-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 88px);
+        justify-content: center;
+        gap: 20px;
+        width: min(100%, 412px);
+      }
+
+      .link {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        width: 88px;
+        height: 88px;
+        place-items: center;
+        border: 1px solid #e7e9f0;
+        border-radius: 24px;
+        background: #fff;
+        color: #202534;
+        box-shadow: 0 8px 24px rgb(24 34 57 / 5%);
+        text-decoration: none;
+        transition: border-color 250ms ease, box-shadow 250ms ease;
+      }
+
+      .content.is-ready .link {
+        animation-delay: var(--delay, 0ms);
+      }
+
+      .link::before {
+        position: absolute;
+        z-index: -1;
+        inset: -8px;
+        border-radius: 30px;
+        background: radial-gradient(circle, rgb(180 192 255 / 50%), rgb(219 206 255 / 20%) 60%, transparent 75%);
+        filter: blur(10px);
+        opacity: 0;
+        content: "";
+        transition: opacity 300ms ease;
+      }
+
+      .link:hover,
+      .link:focus-visible {
+        border-color: #cdd5ef;
+        box-shadow: 0 8px 24px rgb(92 107 178 / 10%);
+      }
+
+      .link:hover::before,
+      .link:focus-visible::before {
+        opacity: 1;
+      }
+
+      .link:focus-visible {
+        outline: 3px solid #365de8;
+        outline-offset: 4px;
+      }
+
+      .link i {
+        display: block;
+        font-size: 42px;
+        line-height: 1;
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .content.is-ready h1,
+        .content.is-ready .link { animation: none; }
+        .link, .link::before { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <h1>Find me here</h1>
+        <nav class="links" aria-label="サービスへのリンク" id="links"></nav>
+      </div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const links = document.querySelector("#links");
+        const services = JSON.parse(document.querySelector("#services-data").textContent);
+        const fonts = await document.fonts.load("42px remixicon");
+        if (fonts.length === 0) return;
+
+        for (const [index, service] of services.entries()) {
+          const link = document.createElement("a");
+          link.className = "link";
+          link.href = service.url;
+          link.setAttribute("aria-label", service.name);
+          link.title = service.name;
+          link.style.setProperty("--delay", `${index * 90}ms`);
+
+          const icon = document.createElement("i");
+          icon.className = service.icon;
+          icon.setAttribute("aria-hidden", "true");
+          link.append(icon);
+          links.append(link);
+        }
+
+        document.querySelector(".content").classList.add("is-ready");
+      });
+    </script>
+    <script id="services-data" type="application/json">
+      [
+        { "name": "GitHub", "url": "https://github.com/tkt989", "icon": "ri-github-fill" },
+        { "name": "X", "url": "https://x.com/tkt989_teke", "icon": "ri-twitter-x-fill" },
+        { "name": "読書メーター", "url": "https://bookmeter.com/users/841056", "icon": "ri-book-open-line" },
+        { "name": "Filmarks", "url": "https://filmarks.com/users/tkt989", "icon": "ri-clapperboard-line" }
+      ]
+    </script>
+  </body>
+</html>
